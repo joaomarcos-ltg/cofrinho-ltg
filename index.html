@@ -174,7 +174,7 @@
        BARRA SUPERIOR DE NAVEGAÇÃO (IDENTIDADE LTG + VOLTAR CENTRAL DE APPS)
   ====================================================================== -->
   <nav class="sticky top-0 z-30 bg-ltg-bg/90 backdrop-blur-md border-b border-ltg-border">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 min-h-16 py-2 sm:py-0 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <!-- Identidade Visual LTG com fallback SVG fiel -->
       <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
         <div class="relative w-10 h-10 rounded-full bg-ltg-card border border-amber-500/40 flex items-center justify-center overflow-hidden shadow-md shadow-amber-500/10 shrink-0">
@@ -209,12 +209,12 @@
         </div>
       </a>
       <!-- Botões Direitos: Manual + Som + Voltar Central de Apps -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
         
-        <div id="lang-switcher" class="inline-flex items-center bg-ltg-card border border-ltg-border rounded-xl p-0.5 text-[11px] font-bold" role="group" aria-label="Idioma">
-          <button type="button" data-lang="pt" class="lang-btn px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">PT</button>
-          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">EN</button>
-          <button type="button" data-lang="es" class="lang-btn px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">ES</button>
+        <div id="lang-switcher" class="inline-flex items-center bg-ltg-card border border-ltg-border rounded-xl p-0.5 text-[10px] sm:text-[11px] font-bold shrink-0" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">PT</button>
+          <button type="button" data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">EN</button>
+          <button type="button" data-lang="es" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer">ES</button>
         </div>
 
         <button id="btn-open-manual" type="button" title="Manual e Guia de Funções"
@@ -1605,8 +1605,8 @@
         document.querySelectorAll('.lang-btn').forEach(b => {
           const active = b.getAttribute('data-lang') === lang;
           b.className = active
-            ? 'lang-btn px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer'
-            : 'lang-btn px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer';
+            ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer'
+            : 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-slate-300 hover:text-amber-300 transition cursor-pointer';
         });
 
         const h1 = document.querySelector('h1');
