@@ -766,7 +766,24 @@
       </div>
 
       <!-- Rodapé Fixo do Modal -->
-      <div class="px-5 sm:px-6 py-3.5 border-t border-ltg-border bg-ltg-bg/70 shrink-0">
+      
+        <!-- Seção de Backup e Proteção dos Dados -->
+        <div id="manual-backup-section" class="bg-slate-900/70 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🛡️</span>
+            <h4 class="font-display font-bold text-amber-300 text-sm">Backup, Restauração e Segurança dos Dados</h4>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Para sua total privacidade (sem login ou senha), seus depósitos ficam salvos na memória local do navegador. Use os botões de backup para proteger seu histórico:
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+            <li><strong class="text-white">⬇️ Salvar Backup:</strong> baixa um arquivo <code class="text-amber-300">.json</code> com todos os quadradinhos marcados. Guarde-o no seu próprio WhatsApp ou Google Drive.</li>
+            <li><strong class="text-white">⬆️ Restaurar:</strong> recupera instantaneamente seus depósitos caso você troque de celular, reinstale o app ou use em outro dispositivo.</li>
+            <li><strong class="text-amber-300">⚠️ Atenção ao limpar o navegador:</strong> limpar apenas o <em>histórico</em> ou <em>cache de imagens</em> não apaga seus dados, mas marcar a opção <strong>"Cookies e dados de sites"</strong> ou usar <strong>Aba Anônima</strong> zera a cartela local.</li>
+          </ul>
+        </div>
+  
+        <div class="px-5 sm:px-6 py-3.5 border-t border-ltg-border bg-ltg-bg/70 shrink-0">
         <button id="btn-ok-manual" type="button"
                 class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
           Entendi, vamos poupar!
