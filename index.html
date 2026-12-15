@@ -1125,11 +1125,8 @@
 
         if (navigator.share) {
           try {
-            await navigator.share({
-              title: `Desafio do Cofrinho — ${goal.shortTitle} | Legião Técnica Group`,
-              text: shareText,
-              url: appUrl
-            });
+            await navigator.share({ title: `Desafio do Cofrinho — ${goal.shortTitle} | Legião Técnica Group`, text: shareText.replace(/\s*https?:\/\/\S+/g, ""), url: appUrl
+             });
             return;
           } catch (err) {
             if (err && err.name === "AbortError") return;
