@@ -1691,5 +1691,134 @@
     })();
   </script>
 
+
+  <script id="backup-suite-script">
+    (function() {
+      const btnExport = document.getElementById('btn-export-backup');
+      const btnImport = document.getElementById('btn-import-backup');
+      const inputImport = document.getElementById('input-import-backup');
+
+      if (!btnExport || !btnImport || !inputImport) return;
+
+      const showBackupMsg = (text, isError = false) => {
+        let toast = document.getElementById('backup-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'backup-toast';
+          toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:70;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.55);transition:opacity 0.25s;text-align:center;max-width:90vw;';
+          document.body.appendChild(toast);
+        }
+        toast.style.background = isError ? 'rgba(127, 29, 29, 0.96)' : 'rgba(6, 78, 59, 0.96)';
+        toast.style.border = isError ? '1px solid rgba(248, 113, 113, 0.5)' : '1px solid rgba(52, 211, 153, 0.5)';
+        toast.style.color = '#F8FAFC';
+        toast.textContent = text;
+        toast.style.opacity = '1';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 3500);
+      };
+
+      // Exportar todo o estado salvo no localStorage relacionado ao Cofrinho
+      btnExport.addEventListener('click', () => {
+        const snapshot = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.includes('cofrinho') || k.includes('ltg') || k.includes('goal') || k.includes('savings'))) {
+            snapshot[k] = localStorage.getItem(k);
+          }
+        }
+        // Garante que mesmo chaves personalizadas sejam incluídas
+        if (Object.keys(snapshot).length === 0) {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            snapshot[k] = localStorage.getItem(k);
+          }
+        }
+
+        const payload = {
+          app: 'Desafio-Cofrinho',
+          version: '1.0',
+          exportedAt: new Date().toISOString(),
+          data: snapshot
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `backup-cofrinho-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        const lang = localStorage.getItem('cofrinho_lang') || 'pt';
+        const msgs = {
+          pt: '✅ Backup baixado! Guarde o arquivo no WhatsApp ou Google Drive.',
+          en: '✅ Backup downloaded! Save the file on WhatsApp or Google Drive.',
+          es: '✅ ¡Copia descargada! Guarda el archivo en WhatsApp o Google Drive.'
+        };
+        showBackupMsg(msgs[lang] || msgs.pt);
+      });
+
+      // Restaurar backup a partir do arquivo JSON
+      btnImport.addEventListener('click', () => inputImport.click());
+
+      inputImport.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || parsed.app !== 'Desafio-Cofrinho' || typeof parsed.data !== 'object') {
+              throw new Error('Formato inválido');
+            }
+            Object.entries(parsed.data).forEach(([k, v]) => {
+              if (typeof v === 'string') localStorage.setItem(k, v);
+            });
+            const lang = localStorage.getItem('cofrinho_lang') || 'pt';
+            const msgs = {
+              pt: '✅ Backup restaurado com sucesso! Atualizando cartela...',
+              en: '✅ Backup restored successfully! Reloading board...',
+              es: '✅ ¡Copia restaurada con éxito! Actualizando cartilla...'
+            };
+            showBackupMsg(msgs[lang] || msgs.pt);
+            setTimeout(() => window.location.reload(), 1100);
+          } catch (err) {
+            const lang = localStorage.getItem('cofrinho_lang') || 'pt';
+            const errMsgs = {
+              pt: '❌ Arquivo inválido. Selecione um backup oficial do Cofrinho (.json).',
+              en: '❌ Invalid file. Please select an official Piggy Bank backup (.json).',
+              es: '❌ Archivo no válido. Selecciona una copia oficial (.json).'
+            };
+            showBackupMsg(errMsgs[lang] || errMsgs.pt, true);
+          } finally {
+            inputImport.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Atualiza rótulos dos botões de backup quando o idioma mudar
+      const syncBackupLang = (lang) => {
+        const labels = {
+          pt: { backupExport: 'Salvar Backup', backupImport: 'Restaurar' },
+          en: { backupExport: 'Save Backup', backupImport: 'Restore' },
+          es: { backupExport: 'Guardar Copia', backupImport: 'Restaurar' }
+        };
+        const t = labels[lang] || labels.pt;
+        document.querySelectorAll('[data-i18n="backupExport"]').forEach(el => el.textContent = t.backupExport);
+        document.querySelectorAll('[data-i18n="backupImport"]').forEach(el => el.textContent = t.backupImport);
+      };
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => syncBackupLang(btn.getAttribute('data-lang')));
+      });
+      syncBackupLang(localStorage.getItem('cofrinho_lang') || 'pt');
+    })();
+  </script>
+  
 </body>
 </html>
