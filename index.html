@@ -161,18 +161,17 @@
             <text x="100" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" fill="#FDE047" letter-spacing="1">LTG</text>
           </svg>
         </div>
-        <div class="leading-tight">
-          <span class="block font-display font-extrabold text-sm sm:text-base text-white group-hover:text-amber-300 transition">
-            Legião Técnica <span class="gold-gradient-text">Group</span>
-          </span>
-          <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amber-400/90">
-            Mini Aplicativos • Finanças
-          </span>
-        </div>
-      </a>
-
-      <!-- Botões Direitos: Som + Voltar Central de Apps -->
+      <!-- Botões Direitos: Manual + Som + Voltar Central de Apps -->
       <div class="flex items-center gap-2">
+        <button id="btn-open-manual" type="button" title="Manual e Guia de Funções"
+                class="inline-flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 hover:text-amber-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer"
+                aria-label="Abrir manual explicativo do aplicativo">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Manual</span>
+        </button>
+
         <button id="btn-toggle-sound" type="button" title="Alternar efeito sonoro"
                 class="w-9 h-9 rounded-xl bg-ltg-card hover:bg-ltg-cardHover border border-ltg-border text-slate-300 hover:text-amber-300 flex items-center justify-center transition cursor-pointer"
                 aria-label="Alternar efeito sonoro">
@@ -184,7 +183,8 @@
           <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
-          <span>Central de Apps</span>
+          <span class="hidden sm:inline">Central de Apps</span>
+          <span class="sm:hidden">Apps</span>
         </a>
       </div>
     </div>
@@ -564,6 +564,146 @@
               class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl transition cursor-pointer">
         Entendi, vamos lá!
       </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE MANUAL COMPLETO DO APLICATIVO
+  ====================================================================== -->
+  <div id="manual-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="bg-ltg-card rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-ltg-border overflow-hidden">
+      <!-- Cabeçalho Fixo do Modal -->
+      <div class="px-5 sm:px-6 py-4 border-b border-ltg-border bg-ltg-bg/70 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl gold-gradient-bg text-slate-950 font-display font-extrabold flex items-center justify-center shadow-sm shrink-0">
+            📖
+          </div>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400">Guia Oficial • LTG</span>
+            <h3 id="manual-modal-title" class="font-display text-base sm:text-lg font-extrabold text-white">
+              Manual do Aplicativo — Guia Completo
+            </h3>
+          </div>
+        </div>
+        <button id="btn-close-manual" type="button"
+                class="w-9 h-9 rounded-xl bg-ltg-card hover:bg-ltg-cardHover border border-ltg-border text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+                aria-label="Fechar manual">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável do Manual -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+
+        <!-- Seção 1: A Matemática do Desafio -->
+        <section class="bg-ltg-bg border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold text-sm">1</span>
+            <h4 class="font-display font-extrabold text-sm sm:text-base text-amber-300">A Matemática do Desafio (Sem Prazo Rígido)</h4>
+          </div>
+          <p>
+            A cartela padrão possui <strong class="text-white">141 quadradinhos</strong> numerados de <strong class="text-amber-300">R$ 1</strong> até <strong class="text-amber-300">R$ 141</strong>. Quando você soma todos esses valores (<span class="font-mono text-xs text-slate-200">1 + 2 + 3 + ... + 141</span>), o total acumulado é exatamente <strong class="text-emerald-400">R$ 10.011,00</strong>!
+          </p>
+          <p class="text-slate-400 text-xs">
+            💡 <strong class="text-slate-200">Como ritmo ideal:</strong> Você não precisa depositar todos os dias. Fazendo <strong class="text-slate-200">2 a 3 depósitos por semana</strong> (escolhendo valores maiores nos dias de pagamento e valores menores nos dias mais apertados), você completa toda a cartela tranquilamente ao longo de <strong class="text-slate-200">2027</strong>.
+          </p>
+        </section>
+
+        <!-- Seção 2: Guia de Cada Função e Botão -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold text-sm">2</span>
+            <h4 class="font-display font-extrabold text-sm sm:text-base text-white">Guia de Cada Botão e Recurso</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Item: Seletor de Metas -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-amber-300 text-xs sm:text-sm">🎯 Seletor de Metas (3 Planos)</p>
+              <p class="text-xs text-slate-400">
+                Alterne entre <strong class="text-slate-200">R$ 10.011</strong> (141 dias), <strong class="text-slate-200">R$ 5.050</strong> (100 dias) ou <strong class="text-slate-200">R$ 20.100</strong> (200 dias). Cada meta salva seu progresso separadamente.
+              </p>
+            </div>
+
+            <!-- Item: Painel de Progresso -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-emerald-400 text-xs sm:text-sm">📊 Painel de Progresso & Marcos</p>
+              <p class="text-xs text-slate-400">
+                Mostra em tempo real quanto você já guardou, quanto falta e sua porcentagem. Ao atingir <strong class="text-slate-200">25%, 50%, 75% e 100%</strong>, o app celebra com confetes na tela!
+              </p>
+            </div>
+
+            <!-- Item: Sortear Valor de Hoje -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-amber-300 text-xs sm:text-sm">🎲 Sortear Valor de Hoje</p>
+              <p class="text-xs text-slate-400">
+                Em dúvida de quanto guardar? O app sorteia um número ainda livre, rola a página até ele com destaque dourado e permite confirmar o depósito em 1 toque.
+              </p>
+            </div>
+
+            <!-- Item: Cartela Digital & Filtros -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-white text-xs sm:text-sm">✅ Cartela Digital & Filtros</p>
+              <p class="text-xs text-slate-400">
+                Toque em qualquer quadradinho para marcar como <strong class="text-emerald-400">PAGO</strong> (ou toque novamente para desmarcar). Use os filtros <strong class="text-slate-200">Todos, Faltam e Guardados</strong> para organizar sua visão.
+              </p>
+            </div>
+
+            <!-- Item: Compartilhar Progresso -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-emerald-400 text-xs sm:text-sm">📤 Compartilhar Progresso</p>
+              <p class="text-xs text-slate-400">
+                Gera uma mensagem pronta com o valor já conquistado e o link do app para você enviar no <strong class="text-slate-200">WhatsApp ou Stories</strong> e desafiar amigos ou familiares.
+              </p>
+            </div>
+
+            <!-- Item: Zerar Meta Atual -->
+            <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-rose-400 text-xs sm:text-sm">🔄 Zerar Meta Atual</p>
+              <p class="text-xs text-slate-400">
+                Limpa apenas os depósitos da aba ativa para recomeçar do zero, exigindo <strong class="text-slate-200">dupla confirmação</strong> para evitar qualquer apagamento acidental.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 3: Instalação PWA & Privacidade Offline -->
+        <section class="bg-ltg-bg border border-ltg-border rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-sm">3</span>
+            <h4 class="font-display font-extrabold text-sm sm:text-base text-white">📲 Instalar no Celular & Privacidade 100% Offline</h4>
+          </div>
+          <p class="text-xs text-slate-400">
+            Toque em <strong class="text-amber-300">📲 Instalar App</strong> no topo da página para criar um ícone direto na tela inicial do seu <strong class="text-slate-200">Android ou iPhone</strong>. Ele abre em tela cheia e funciona mesmo sem internet.
+          </p>
+          <p class="text-xs text-slate-400">
+            🔒 <strong class="text-emerald-400">Privacidade Total:</strong> Não pedimos cadastro, e-mail ou senha. Todos os seus registros ficam armazenados exclusivamente na memória local do seu dispositivo.
+          </p>
+        </section>
+
+        <!-- Assinatura Institucional LTG no Manual -->
+        <div class="bg-gradient-to-r from-amber-500/10 via-ltg-bg to-emerald-500/10 border border-amber-500/25 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-center sm:text-left">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Legião Técnica Group (LTG)</p>
+            <p class="text-xs text-slate-300">Conheça nossos sites profissionais, Cartões Inteligentes NFC e utilitários web.</p>
+          </div>
+          <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 bg-ltg-card hover:bg-ltg-cardHover border border-amber-500/40 text-amber-300 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0">
+            <span>Conhecer a LTG</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Rodapé Fixo do Modal -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-ltg-border bg-ltg-bg/70 shrink-0">
+        <button id="btn-ok-manual" type="button"
+                class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
+          Entendi, vamos poupar!
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1118,6 +1258,37 @@
               modal.classList.remove("flex");
             }
           });
+        });
+
+        // Modal de Manual Completo
+        const manualModal = document.getElementById("manual-modal");
+        const openManualModal = () => {
+          manualModal.classList.remove("hidden");
+          manualModal.classList.add("flex");
+        };
+        const closeManualModal = () => {
+          manualModal.classList.add("hidden");
+          manualModal.classList.remove("flex");
+        };
+
+        document.getElementById("btn-open-manual").addEventListener("click", openManualModal);
+        document.getElementById("btn-close-manual").addEventListener("click", closeManualModal);
+        document.getElementById("btn-ok-manual").addEventListener("click", closeManualModal);
+
+        manualModal.addEventListener("click", (e) => {
+          if (e.target === manualModal) closeManualModal();
+        });
+
+        // Fechar qualquer modal ativo ao pressionar ESC
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            [resetModal, installModal, manualModal].forEach(modal => {
+              if (!modal.classList.contains("hidden")) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+              }
+            });
+          }
         });
       }
 
