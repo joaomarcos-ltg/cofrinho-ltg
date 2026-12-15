@@ -377,13 +377,27 @@
         </div>
 
         <!-- Botão Discreto Zerar Meta Atual -->
-        <button id="btn-open-reset" type="button"
+        
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button id="btn-export-backup" type="button" title="Baixar cópia de segurança dos seus depósitos"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-ltg-bg hover:bg-ltg-cardHover border border-ltg-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-2.5 rounded-xl transition cursor-pointer">
+            <span>⬇️</span>
+            <span data-i18n="backupExport">Salvar Backup</span>
+          </button>
+          <button id="btn-import-backup" type="button" title="Restaurar depósitos de um arquivo de backup"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-ltg-bg hover:bg-ltg-cardHover border border-ltg-border hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs font-semibold px-3 py-2.5 rounded-xl transition cursor-pointer">
+            <span>⬆️</span>
+            <span data-i18n="backupImport">Restaurar</span>
+          </button>
+          <input type="file" id="input-import-backup" accept=".json,application/json" class="hidden" />
+          <button id="btn-open-reset" type="button"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 font-medium text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Zerar Meta Atual</span>
         </button>
+        </div>
       </div>
     </section>
 
@@ -750,6 +764,23 @@
             🔒 <strong class="text-emerald-400">Privacidade Total:</strong> Não pedimos cadastro, e-mail ou senha. Todos os seus registros ficam armazenados exclusivamente na memória local do seu dispositivo.
           </p>
         </section>
+        <!-- Seção 4: Backup e Proteção dos Dados -->
+        <section id="manual-backup-section" class="bg-ltg-bg border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold text-sm">4</span>
+            <h4 class="font-display font-extrabold text-sm sm:text-base text-amber-300">🛡️ Backup, Restauração e Segurança dos Dados</h4>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Para sua total privacidade (sem login ou senha), seus depósitos ficam salvos na memória local do navegador. Use os botões de backup para proteger seu histórico:
+          </p>
+          <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+            <li><strong class="text-slate-200">⬇️ Salvar Backup:</strong> baixa um arquivo <code class="text-amber-300">.json</code> com todos os quadradinhos marcados. Guarde-o no seu próprio WhatsApp ou Google Drive.</li>
+            <li><strong class="text-slate-200">⬆️ Restaurar:</strong> recupera instantaneamente seus depósitos caso você troque de celular, reinstale o app ou use em outro dispositivo.</li>
+            <li><strong class="text-amber-300">⚠️ Atenção ao limpar o navegador:</strong> limpar apenas o <em>histórico</em> ou <em>cache de imagens</em> não apaga seus dados, mas marcar a opção <strong class="text-slate-200">"Cookies e dados de sites"</strong> ou usar <strong class="text-slate-200">Aba Anônima</strong> zera a cartela local.</li>
+          </ul>
+        </section>
+
+
 
         <!-- Assinatura Institucional LTG no Manual -->
         <div class="bg-gradient-to-r from-amber-500/10 via-ltg-bg to-emerald-500/10 border border-amber-500/25 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -766,24 +797,7 @@
       </div>
 
       <!-- Rodapé Fixo do Modal -->
-      
-        <!-- Seção de Backup e Proteção dos Dados -->
-        <div id="manual-backup-section" class="bg-slate-900/70 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
-          <div class="flex items-center gap-2">
-            <span class="text-base">🛡️</span>
-            <h4 class="font-display font-bold text-amber-300 text-sm">Backup, Restauração e Segurança dos Dados</h4>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Para sua total privacidade (sem login ou senha), seus depósitos ficam salvos na memória local do navegador. Use os botões de backup para proteger seu histórico:
-          </p>
-          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-            <li><strong class="text-white">⬇️ Salvar Backup:</strong> baixa um arquivo <code class="text-amber-300">.json</code> com todos os quadradinhos marcados. Guarde-o no seu próprio WhatsApp ou Google Drive.</li>
-            <li><strong class="text-white">⬆️ Restaurar:</strong> recupera instantaneamente seus depósitos caso você troque de celular, reinstale o app ou use em outro dispositivo.</li>
-            <li><strong class="text-amber-300">⚠️ Atenção ao limpar o navegador:</strong> limpar apenas o <em>histórico</em> ou <em>cache de imagens</em> não apaga seus dados, mas marcar a opção <strong>"Cookies e dados de sites"</strong> ou usar <strong>Aba Anônima</strong> zera a cartela local.</li>
-          </ul>
-        </div>
-  
-        <div class="px-5 sm:px-6 py-3.5 border-t border-ltg-border bg-ltg-bg/70 shrink-0">
+<div class="px-5 sm:px-6 py-3.5 border-t border-ltg-border bg-ltg-bg/70 shrink-0">
         <button id="btn-ok-manual" type="button"
                 class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
           Entendi, vamos poupar!
