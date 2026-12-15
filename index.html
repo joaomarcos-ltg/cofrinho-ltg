@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Desafio do Cofrinho — R$ 10 Mil | Legião Técnica Group (LTG)</title>
+  <meta name="description" content="Organize seus depósitos e conquiste seus primeiros R$ 10.000 em 2027 com o Desafio do Cofrinho digital gratuito da Legião Técnica Group (LTG)." />
+  <meta name="theme-color" content="#070D19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cofrinho 10K" />
+
+  <!-- PWA Web App Manifest dinâmico via Data URI -->
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            ltg: {
+              bg: '#070D19',
+              card: '#0E1729',
+              cardHover: '#131F36',
+              border: '#1E293B',
+              gold: '#F59E0B',
+              goldLight: '#FDE047',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Canvas Confetti para celebração de marcos -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      background-color: #070D19;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Brilho dourado metálico fiel ao logo LTG */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 55%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 60%, #D97706 100%);
+    }
+
+    /* Animação de pulso dourado quando o sorteio destaca um quadradinho */
+    @keyframes goldPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85);
+      }
+      50% {
+        transform: scale(1.09);
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+      }
+    }
+
+    .highlight-draw {
+      animation: goldPulse 0.9s ease-in-out 3;
+      border-color: #FDE047 !important;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(253, 224, 71, 0.16) 100%) !important;
+      z-index: 10;
+    }
+
+    /* Transição suave nos quadradinhos do cofrinho */
+    .piggy-cell {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .piggy-cell:active {
+      transform: scale(0.92);
+    }
+
+    /* Barra de rolagem dark refinada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070D19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- =====================================================================
+       CONFIGURAÇÃO OFICIAL LEGIÃO TÉCNICA GROUP (LTG)
+  ====================================================================== -->
+  <script>
+    const LTG_CONFIG = {
+      companyName: "Legião Técnica Group (LTG)",
+      shortName: "LTG",
+      appsHubUrl: "https://apps.legiaotecnica.com.br",
+      websiteUrl: "https://www.legiaotecnica.com.br",
+      digitalCardUrl: "https://www.legiaotecnica.com.br/cartao.html",
+      instagramUrl: "https://www.instagram.com/legiaotecnica.oficial/",
+      instagramHandle: "@legiaotecnica.oficial",
+      whatsappNumber: "5514996481365",
+      whatsappMessage: "Olá! Vim pelo App Desafio do Cofrinho da LTG e gostaria de conhecer as soluções digitais de vocês."
+    };
+  </script>
+
+  <!-- =====================================================================
+       BARRA SUPERIOR DE NAVEGAÇÃO (IDENTIDADE LTG + VOLTAR CENTRAL DE APPS)
+  ====================================================================== -->
+  <nav class="sticky top-0 z-30 bg-ltg-bg/90 backdrop-blur-md border-b border-ltg-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Identidade Visual LTG com fallback SVG fiel -->
+      <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+        <div class="relative w-10 h-10 rounded-full bg-ltg-card border border-amber-500/40 flex items-center justify-center overflow-hidden shadow-md shadow-amber-500/10 shrink-0">
+          <img
+            src="ltg-logo.png"
+            alt="Logotipo Legião Técnica Group (LTG)"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.style.display='none'; document.getElementById('ltg-svg-fallback').style.display='block';"
+          />
+          <!-- SVG fiel ao logotipo circular dourado com órbitas e sigla LTG -->
+          <svg id="ltg-svg-fallback" style="display:none;" viewBox="0 0 200 200" class="w-full h-full p-0.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ltgGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE047" />
+                <stop offset="50%" stop-color="#EAB308" />
+                <stop offset="100%" stop-color="#A16207" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="url(#ltgGoldGrad)" stroke-width="5" />
+            <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-28 100 100)" fill="none" stroke="url(#ltgGoldGrad)" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(32 100 100)" fill="none" stroke="url(#ltgGoldGrad)" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="100" cy="100" rx="38" ry="68" transform="rotate(-12 100 100)" fill="none" stroke="url(#ltgGoldGrad)" stroke-width="5" stroke-linecap="round" />
+            <circle cx="116" cy="36" r="11" fill="url(#ltgGoldGrad)" />
+            <circle cx="44" cy="126" r="11" fill="url(#ltgGoldGrad)" />
+            <circle cx="144" cy="154" r="10" fill="url(#ltgGoldGrad)" />
+            <text x="100" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" fill="#FDE047" letter-spacing="1">LTG</text>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-extrabold text-sm sm:text-base text-white group-hover:text-amber-300 transition">
+            Legião Técnica <span class="gold-gradient-text">Group</span>
+          </span>
+          <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amber-400/90">
+            Mini Aplicativos • Finanças
+          </span>
+        </div>
+      </a>
+
+      <!-- Botões Direitos: Som + Voltar Central de Apps -->
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-sound" type="button" title="Alternar efeito sonoro"
+                class="w-9 h-9 rounded-xl bg-ltg-card hover:bg-ltg-cardHover border border-ltg-border text-slate-300 hover:text-amber-300 flex items-center justify-center transition cursor-pointer"
+                aria-label="Alternar efeito sonoro">
+          <span id="sound-icon" class="text-sm">🔊</span>
+        </button>
+
+        <a href="https://apps.legiaotecnica.com.br"
+           class="inline-flex items-center gap-1.5 bg-ltg-card hover:bg-ltg-cardHover border border-ltg-border hover:border-amber-500/40 text-slate-200 hover:text-amber-300 text-xs font-semibold px-3 py-2 rounded-xl transition">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Central de Apps</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CABEÇALHO PRINCIPAL & SELETOR DE METAS
+  ====================================================================== -->
+  <header class="relative pt-7 pb-6 px-4 sm:px-6 overflow-hidden border-b border-ltg-border/60">
+    <!-- Luz ambiente sutil -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-10 right-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Legião Técnica Group • Planejamento Financeiro 2027
+          </div>
+          <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Desafio do Cofrinho — <span id="header-goal-highlight" class="gold-gradient-text">R$ 10 Mil</span>
+          </h1>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-2xl">
+            Escolha um quadradinho livre a cada depósito, marque como guardado e acompanhe sua evolução até bater a meta — sem papel e 100% salvo no seu aparelho.
+          </p>
+        </div>
+
+        <!-- Botão Instalar App no Celular -->
+        <button id="btn-open-install" type="button"
+                class="self-start md:self-auto inline-flex items-center gap-2 gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/15 transition cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>📲 Instalar App</span>
+        </button>
+      </div>
+
+      <!-- Seletor de Metas com Abas -->
+      <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-3 bg-ltg-card p-1.5 rounded-2xl border border-ltg-border" role="tablist" aria-label="Escolha sua meta financeira">
+        <button type="button" data-goal="141"
+                class="goal-tab py-2.5 px-2 sm:px-4 rounded-xl text-center transition cursor-pointer">
+          <span class="block text-[10px] sm:text-xs font-medium opacity-80">141 dias • Padrão</span>
+          <span class="block font-display font-extrabold text-xs sm:text-base">Meta R$ 10.011</span>
+        </button>
+
+        <button type="button" data-goal="100"
+                class="goal-tab py-2.5 px-2 sm:px-4 rounded-xl text-center transition cursor-pointer">
+          <span class="block text-[10px] sm:text-xs font-medium opacity-80">100 dias</span>
+          <span class="block font-display font-extrabold text-xs sm:text-base">Meta R$ 5.050</span>
+        </button>
+
+        <button type="button" data-goal="200"
+                class="goal-tab py-2.5 px-2 sm:px-4 rounded-xl text-center transition cursor-pointer">
+          <span class="block text-[10px] sm:text-xs font-medium opacity-80">200 dias</span>
+          <span class="block font-display font-extrabold text-xs sm:text-base">Meta R$ 20.100</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CONTEÚDO PRINCIPAL (PAINEL DE RESUMO + AÇÕES + GRADE DO COFRINHO)
+  ====================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- PAINEL DE RESUMO EM TEMPO REAL -->
+    <section aria-label="Resumo do Progresso" class="bg-ltg-card rounded-3xl border border-ltg-border p-5 sm:p-6 shadow-xl shadow-black/30">
+      <!-- Barra de Progresso Animada -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-xs sm:text-sm font-semibold text-slate-300">Progresso da Meta Atual</span>
+        <span id="progress-percent-label" class="font-display font-extrabold text-base sm:text-lg text-emerald-400">0,0%</span>
+      </div>
+      <div class="w-full h-3.5 bg-ltg-bg rounded-full overflow-hidden p-0.5 border border-ltg-border">
+        <div id="progress-bar-fill"
+             class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-amber-400 rounded-full transition-all duration-500 ease-out"
+             style="width: 0%"></div>
+      </div>
+
+      <!-- 3 KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-5">
+        <!-- Total Guardado -->
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Total Guardado</span>
+            <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpi-saved" class="font-display text-2xl font-extrabold text-emerald-400 mt-1.5">R$ 0,00</p>
+        </div>
+
+        <!-- Falta Guardar -->
+        <div class="bg-ltg-bg/80 border border-ltg-border rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Falta Guardar</span>
+            <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpi-remaining" class="font-display text-2xl font-extrabold text-amber-300 mt-1.5">R$ 10.011,00</p>
+        </div>
+
+        <!-- Depósitos Concluídos -->
+        <div class="bg-ltg-bg/80 border border-ltg-border rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Depósitos Concluídos</span>
+            <span class="w-7 h-7 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpi-count" class="font-display text-2xl font-extrabold text-white mt-1.5">0 / 141</p>
+        </div>
+      </div>
+
+      <!-- BARRA DE AÇÕES RÁPIDAS -->
+      <div class="mt-5 pt-5 border-t border-ltg-border flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <!-- Botão Sortear Valor de Hoje -->
+          <button id="btn-random-pick" type="button"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md shadow-amber-500/15 transition cursor-pointer">
+            <span>🎲 Sortear Valor de Hoje</span>
+          </button>
+
+          <!-- Botão Compartilhar Progresso -->
+          <button id="btn-share-progress" type="button"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer">
+            <span>📤 Compartilhar Progresso</span>
+          </button>
+        </div>
+
+        <!-- Botão Discreto Zerar Meta Atual -->
+        <button id="btn-open-reset" type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 font-medium text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Zerar Meta Atual</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BANNER DE CONFIRMAÇÃO RÁPIDA DO SORTEIO -->
+    <div id="draw-banner" class="hidden bg-ltg-card border-2 border-amber-400 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg shadow-amber-500/10">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-slate-950 font-display font-extrabold text-xl flex items-center justify-center shrink-0">
+          🎲
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Valor Sorteado para Hoje</p>
+          <p class="text-sm sm:text-base font-semibold text-white">
+            Deseja marcar <span id="draw-value-text" class="font-display font-extrabold text-emerald-400 text-lg">R$ 0</span> como guardado?
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <button id="btn-confirm-draw" type="button"
+                class="flex-1 sm:flex-initial bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+          ✓ Marcar como Guardado
+        </button>
+        <button id="btn-dismiss-draw" type="button"
+                class="bg-ltg-bg hover:bg-ltg-cardHover text-slate-300 border border-ltg-border font-medium text-xs sm:text-sm px-3 py-2.5 rounded-xl transition cursor-pointer">
+          Fechar
+        </button>
+      </div>
+    </div>
+
+    <!-- GRADE INTERATIVA DE QUADRADINHOS -->
+    <section aria-label="Cartela Digital de Depósitos" class="bg-ltg-card rounded-3xl border border-ltg-border p-4 sm:p-6 shadow-xl shadow-black/25">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Sua Cartela Digital</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Toque em qualquer valor para marcar ou desmarcar seu depósito.</p>
+        </div>
+
+        <!-- Filtros: Todos / Faltam / Guardados -->
+        <div class="inline-flex bg-ltg-bg p-1 rounded-xl border border-ltg-border self-start sm:self-auto" role="group" aria-label="Filtrar depósitos">
+          <button type="button" data-filter="all"
+                  class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Todos
+          </button>
+          <button type="button" data-filter="pending"
+                  class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Faltam
+          </button>
+          <button type="button" data-filter="paid"
+                  class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+            Guardados
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Responsivo: 5 colunas no mobile, 10 colunas no desktop -->
+      <div id="piggy-grid" class="grid grid-cols-5 md:grid-cols-10 gap-2 sm:gap-2.5">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+
+      <!-- Estado Vazio quando o filtro não tem itens -->
+      <div id="empty-filter-state" class="hidden text-center py-12 px-4">
+        <div class="w-12 h-12 rounded-2xl bg-ltg-bg border border-ltg-border text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl">
+          ✨
+        </div>
+        <p id="empty-filter-message" class="text-sm font-medium text-slate-300">Nenhum item encontrado neste filtro.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ INSTITUCIONAL DA LEGIÃO TÉCNICA GROUP (LTG)
+  ====================================================================== -->
+  <footer class="bg-ltg-card border-t border-ltg-border mt-6 pt-8 pb-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-ltg-border">
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-400">
+            Tecnologia & Presença Digital
+          </span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">
+            Desenvolvido por <span class="gold-gradient-text">Legião Técnica Group (LTG)</span> — Engenharia & Presença Digital
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Sites profissionais de alta conversão, Cartões Digitais & NFC, Google Meu Negócio e Ferramentas Web sob medida.
+          </p>
+        </div>
+
+        <p class="text-xs text-slate-400 bg-ltg-bg border border-ltg-border px-3.5 py-2 rounded-xl shrink-0">
+          🔒 Seus dados ficam salvos apenas no seu dispositivo (100% privado e offline).
+        </p>
+      </div>
+
+      <!-- 4 Botões Elegantes de Conversão LTG -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- 1. Website Oficial -->
+        <a id="ltg-btn-site" href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2.5 bg-ltg-bg hover:bg-ltg-cardHover border border-ltg-border hover:border-amber-500/50 text-white font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-2xl transition group">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+          </svg>
+          <span>Website Oficial</span>
+        </a>
+
+        <!-- 2. Cartão Digital & NFC -->
+        <a id="ltg-btn-card" href="https://www.legiaotecnica.com.br/cartao.html" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2.5 bg-ltg-bg hover:bg-ltg-cardHover border border-ltg-border hover:border-amber-500/50 text-white font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-2xl transition">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+          </svg>
+          <span>Cartão Digital & NFC</span>
+        </a>
+
+        <!-- 3. Instagram (@legiaotecnica.oficial) -->
+        <a id="ltg-btn-insta" href="https://www.instagram.com/legiaotecnica.oficial/" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2.5 bg-ltg-bg hover:bg-ltg-cardHover border border-ltg-border hover:border-pink-500/50 text-white font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-2xl transition">
+          <svg class="w-4 h-4 text-pink-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span class="truncate">@legiaotecnica.oficial</span>
+        </a>
+
+        <!-- 4. WhatsApp Comercial -->
+        <a id="ltg-btn-whats" href="https://wa.me/5514996481365?text=Ol%C3%A1!%20Vim%20pelo%20App%20Desafio%20do%20Cofrinho%20da%20LTG%20e%20gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20digitais%20de%20voc%C3%AAs."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-2xl transition">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>WhatsApp Comercial</span>
+        </a>
+      </div>
+
+      <div class="text-center text-xs text-slate-500 pt-2">
+        Legião Técnica Group (LTG) © <span id="footer-year"></span> • Todos os direitos reservados
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE CONFIRMAÇÃO DUPLA PARA ZERAR META ATUAL
+  ====================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-ltg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-ltg-border space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div>
+        <h3 id="reset-modal-title" class="font-display text-lg font-extrabold text-white">Zerar Meta Atual?</h3>
+        <p class="text-sm text-slate-300 mt-1">
+          Todos os depósitos marcados em <strong id="reset-goal-name" class="text-amber-300">Meta R$ 10.011</strong> serão apagados para você recomeçar do zero. As demais metas continuam intactas.
+        </p>
+      </div>
+
+      <!-- Confirmação dupla via checkbox -->
+      <label class="flex items-center gap-2.5 bg-ltg-bg border border-ltg-border rounded-xl p-3 cursor-pointer select-none">
+        <input id="reset-double-check" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+        <span class="text-xs font-medium text-slate-300">Sim, confirmo que desejo zerar todos os depósitos desta meta.</span>
+      </label>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btn-cancel-reset" type="button"
+                class="px-4 py-2.5 rounded-xl border border-ltg-border text-slate-300 font-semibold text-sm hover:bg-ltg-cardHover transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btn-confirm-reset" type="button" disabled
+                class="px-4 py-2.5 rounded-xl bg-rose-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-rose-500 text-white font-semibold text-sm transition cursor-pointer">
+          Zerar Agora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE INSTALAÇÃO PWA (ANDROID & IPHONE SAFARI)
+  ====================================================================== -->
+  <div id="install-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="bg-ltg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-ltg-border space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-slate-950 font-display font-extrabold flex items-center justify-center shadow-sm">
+            LTG
+          </div>
+          <div>
+            <h3 id="install-modal-title" class="font-display text-lg font-extrabold text-white">Instalar App no Celular</h3>
+            <p class="text-xs text-slate-400">Funciona 100% offline direto na tela inicial!</p>
+          </div>
+        </div>
+        <button id="btn-close-install" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Botão Nativo Chrome / Android (exibido automaticamente quando beforeinstallprompt dispara) -->
+      <div id="native-install-box" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center space-y-2.5">
+        <p class="text-xs font-semibold text-emerald-300">Seu navegador suporta instalação direta em 1 toque:</p>
+        <button id="btn-trigger-native-install" type="button"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-sm py-3 px-4 rounded-xl shadow-md transition cursor-pointer">
+          Instalar Agora na Tela Inicial
+        </button>
+      </div>
+
+      <!-- Instruções Android e iOS Safari -->
+      <div class="space-y-3 text-sm text-slate-300">
+        <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5">
+          <p class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+            <span>🤖</span> Android (Google Chrome)
+          </p>
+          <ol class="list-decimal list-inside text-xs text-slate-400 space-y-1">
+            <li>Toque nos <strong class="text-slate-200">3 pontinhos (⋮)</strong> no canto superior direito.</li>
+            <li>Toque em <strong class="text-slate-200">"Instalar aplicativo"</strong> ou <strong class="text-slate-200">"Adicionar à tela inicial"</strong>.</li>
+            <li>Confirme para criar o ícone do <strong class="text-slate-200">Cofrinho 10K</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="bg-ltg-bg border border-ltg-border rounded-2xl p-3.5">
+          <p class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+            <span>🍎</span> iPhone / iPad (Safari)
+          </p>
+          <ol class="list-decimal list-inside text-xs text-slate-400 space-y-1">
+            <li>Toque no ícone <strong class="text-slate-200">Compartilhar</strong> (quadrado com seta para cima) na barra inferior.</li>
+            <li>Role para baixo e escolha <strong class="text-slate-200">"Adicionar à Tela de Início"</strong>.</li>
+            <li>Toque em <strong class="text-slate-200">Adicionar</strong> no canto superior direito.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button id="btn-ok-install" type="button"
+              class="w-full gold-gradient-bg hover:brightness-105 text-slate-950 font-display font-extrabold text-sm py-3 rounded-xl transition cursor-pointer">
+        Entendi, vamos lá!
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST DE FEEDBACK FLUTUANTE
+  ====================================================================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="bg-ltg-card text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-amber-500/40 flex items-center gap-2.5 max-w-[92vw]">
+      <span id="toast-icon">✅</span>
+      <span id="toast-text">Progresso salvo!</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MOTOR DO APLICATIVO (ESTADO, LOCALSTORAGE, WEB AUDIO, PWA, SHARE)
+  ====================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Definição das Metas
+      const GOALS = {
+        141: { count: 141, total: 10011, label: "Meta R$ 10.011", shortTitle: "R$ 10 Mil" },
+        100: { count: 100, total: 5050,  label: "Meta R$ 5.050",  shortTitle: "R$ 5 Mil" },
+        200: { count: 200, total: 20100, label: "Meta R$ 20.100", shortTitle: "R$ 20 Mil" }
+      };
+
+      const STORAGE_KEY = "ltg_cofrinho_2027_v1";
+
+      let appState = {
+        activeGoal: 141,
+        soundEnabled: true,
+        goals: {
+          141: [],
+          100: [],
+          200: []
+        }
+      };
+
+      let currentFilter = "all"; // 'all' | 'pending' | 'paid'
+      let checkedSet = new Set();
+      let lastDrawnNumber = null;
+      let deferredInstallPrompt = null;
+      let audioCtx = null;
+
+      // Formatadores BRL
+      const brlFormatter = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 2
+      });
+
+      const brlIntFormatter = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+
+      // 2. Efeito Sonoro Suave de Moeda (Web Audio API — Zero Arquivos Externos)
+      function playCoinSound(isDeposit) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          if (isDeposit) {
+            // Timbre metálico agradável de moeda (B5 -> E6)
+            osc.frequency.setValueAtTime(987.77, now);
+            osc.frequency.setValueAtTime(1318.51, now + 0.075);
+          } else {
+            // Tom suave descendente ao desmarcar
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(349.23, now + 0.12);
+          }
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } catch (e) {
+          // Ignora silenciosamente se bloqueado pelo navegador
+        }
+      }
+
+      // 3. Persistência Independente por Meta no localStorage ('ltg_cofrinho_2027_v1')
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              if (GOALS[parsed.activeGoal]) appState.activeGoal = parsed.activeGoal;
+              if (typeof parsed.soundEnabled === "boolean") appState.soundEnabled = parsed.soundEnabled;
+              if (parsed.goals && typeof parsed.goals === "object") {
+                [141, 100, 200].forEach(g => {
+                  if (Array.isArray(parsed.goals[g])) {
+                    appState.goals[g] = parsed.goals[g].filter(
+                      n => Number.isInteger(n) && n >= 1 && n <= g
+                    );
+                  }
+                });
+              }
+            }
+          }
+        } catch (err) {
+          console.error("Erro ao carregar estado do cofrinho:", err);
+        }
+        checkedSet = new Set(appState.goals[appState.activeGoal] || []);
+      }
+
+      function saveState() {
+        try {
+          appState.goals[appState.activeGoal] = Array.from(checkedSet);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.error("Erro ao salvar estado do cofrinho:", err);
+        }
+      }
+
+      // 4. Toast Notification
+      let toastTimeout = null;
+      function showToast(message, icon = "✅") {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-text").textContent = message;
+        document.getElementById("toast-icon").textContent = icon;
+
+        toast.classList.remove("opacity-0", "translate-y-3");
+        toast.classList.add("opacity-100", "translate-y-0");
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("opacity-100", "translate-y-0");
+          toast.classList.add("opacity-0", "translate-y-3");
+        }, 3000);
+      }
+
+      // 5. Celebração com Confetes em Marcos (25%, 50%, 75%, 100%)
+      function checkMilestoneCelebration(prevCount, newCount, totalCount) {
+        if (newCount <= prevCount || typeof confetti !== "function") return;
+
+        const prevPct = (prevCount / totalCount) * 100;
+        const newPct = (newCount / totalCount) * 100;
+        const milestones = [25, 50, 75, 100];
+
+        for (const m of milestones) {
+          if (prevPct < m && newPct >= m) {
+            if (m === 100) {
+              confetti({ particleCount: 180, spread: 95, origin: { y: 0.6 }, colors: ["#FDE047", "#F59E0B", "#10B981"] });
+              showToast("PARABÉNS! Você conquistou 100% do Desafio do Cofrinho!", "🏆");
+            } else {
+              confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 }, colors: ["#FDE047", "#F59E0B", "#10B981"] });
+              showToast(`Sensacional! Você atingiu ${m}% da sua meta!`, "🎉");
+            }
+            return;
+          }
+        }
+      }
+
+      // 6. Atualização do Painel de Resumo e Abas
+      function updateDashboard() {
+        const activeCount = appState.activeGoal;
+        const goal = GOALS[activeCount];
+        let savedSum = 0;
+        checkedSet.forEach(num => { savedSum += num; });
+
+        const remainingSum = goal.total - savedSum;
+        const percentage = (savedSum / goal.total) * 100;
+
+        document.getElementById("header-goal-highlight").textContent = goal.shortTitle;
+        document.getElementById("progress-percent-label").textContent =
+          percentage.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+        document.getElementById("progress-bar-fill").style.width = `${Math.min(100, percentage)}%`;
+
+        document.getElementById("kpi-saved").textContent = brlFormatter.format(savedSum);
+        document.getElementById("kpi-remaining").textContent = brlFormatter.format(remainingSum);
+        document.getElementById("kpi-count").textContent = `${checkedSet.size} / ${goal.count}`;
+        document.getElementById("reset-goal-name").textContent = goal.label;
+        document.getElementById("sound-icon").textContent = appState.soundEnabled ? "🔊" : "🔇";
+
+        // Atualiza abas de metas
+        document.querySelectorAll(".goal-tab").forEach(tab => {
+          const tabGoal = parseInt(tab.dataset.goal, 10);
+          if (tabGoal === activeCount) {
+            tab.className = "goal-tab py-2.5 px-2 sm:px-4 rounded-xl text-center transition cursor-pointer gold-gradient-bg text-slate-950 shadow-md shadow-amber-500/15";
+          } else {
+            tab.className = "goal-tab py-2.5 px-2 sm:px-4 rounded-xl text-center transition cursor-pointer text-slate-300 hover:bg-ltg-cardHover hover:text-white";
+          }
+        });
+
+        // Atualiza filtros
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          if (btn.dataset.filter === currentFilter) {
+            btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-amber-400 text-slate-950 shadow-sm";
+          } else {
+            btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-400 hover:text-white";
+          }
+        });
+      }
+
+      // 7. Renderização da Grade Interativa
+      function renderGrid() {
+        const grid = document.getElementById("piggy-grid");
+        const emptyState = document.getElementById("empty-filter-state");
+        const emptyMsg = document.getElementById("empty-filter-message");
+
+        grid.innerHTML = "";
+        const goal = GOALS[appState.activeGoal];
+        let renderedCount = 0;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 1; i <= goal.count; i++) {
+          const isPaid = checkedSet.has(i);
+
+          if (currentFilter === "pending" && isPaid) continue;
+          if (currentFilter === "paid" && !isPaid) continue;
+
+          renderedCount++;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.number = String(i);
+          btn.setAttribute("aria-pressed", isPaid ? "true" : "false");
+          btn.setAttribute("aria-label", `Depósito de ${i} reais - ${isPaid ? "Guardado" : "Pendente"}`);
+
+          if (isPaid) {
+            btn.className =
+              "piggy-cell relative flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-2xl border border-emerald-500/80 bg-emerald-500/20 text-emerald-300 shadow-sm cursor-pointer";
+            btn.innerHTML = `
+              <span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center">
+                <svg class="w-2.5 h-2.5 text-slate-950" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-[9px] sm:text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Pago</span>
+              <span class="font-display font-extrabold text-xs sm:text-sm line-through decoration-emerald-400/70">${brlIntFormatter.format(i)}</span>
+            `;
+          } else {
+            btn.className =
+              "piggy-cell relative flex flex-col items-center justify-center py-2.5 sm:py-3 px-1 rounded-2xl border border-ltg-border bg-ltg-bg hover:border-amber-400/70 hover:bg-ltg-cardHover text-slate-200 cursor-pointer";
+            btn.innerHTML = `
+              <span class="text-[9px] sm:text-[10px] font-medium text-slate-500">#${String(i).padStart(3, "0")}</span>
+              <span class="font-display font-extrabold text-xs sm:text-sm text-white">${brlIntFormatter.format(i)}</span>
+            `;
+          }
+
+          btn.addEventListener("click", () => toggleNumber(i));
+          fragment.appendChild(btn);
+        }
+
+        grid.appendChild(fragment);
+
+        if (renderedCount === 0) {
+          emptyState.classList.remove("hidden");
+          emptyMsg.textContent =
+            currentFilter === "paid"
+              ? "Você ainda não marcou nenhum depósito nesta meta. Toque em 'Todos' para começar!"
+              : "Parabéns! Todos os depósitos desta meta já foram concluídos!";
+        } else {
+          emptyState.classList.add("hidden");
+        }
+      }
+
+      // 8. Alternar Estado de um Quadradinho
+      function toggleNumber(num) {
+        const prevCount = checkedSet.size;
+        const goal = GOALS[appState.activeGoal];
+
+        if (checkedSet.has(num)) {
+          checkedSet.delete(num);
+          playCoinSound(false);
+          showToast(`Depósito de ${brlIntFormatter.format(num)} desmarcado.`, "↩️");
+        } else {
+          checkedSet.add(num);
+          playCoinSound(true);
+          showToast(`Boa! ${brlIntFormatter.format(num)} guardados no cofrinho!`, "💰");
+
+          if (lastDrawnNumber === num) {
+            document.getElementById("draw-banner").classList.add("hidden");
+            lastDrawnNumber = null;
+          }
+        }
+
+        saveState();
+        updateDashboard();
+        renderGrid();
+        checkMilestoneCelebration(prevCount, checkedSet.size, goal.count);
+      }
+
+      // 9. Sortear Valor Livre
+      function drawRandomPending() {
+        const goal = GOALS[appState.activeGoal];
+        const pending = [];
+        for (let i = 1; i <= goal.count; i++) {
+          if (!checkedSet.has(i)) pending.push(i);
+        }
+
+        if (pending.length === 0) {
+          showToast("Você já completou 100% desta meta!", "🏆");
+          return;
+        }
+
+        if (currentFilter === "paid") {
+          currentFilter = "all";
+          updateDashboard();
+          renderGrid();
+        }
+
+        const chosen = pending[Math.floor(Math.random() * pending.length)];
+        lastDrawnNumber = chosen;
+
+        const banner = document.getElementById("draw-banner");
+        document.getElementById("draw-value-text").textContent = brlIntFormatter.format(chosen);
+        banner.classList.remove("hidden");
+
+        setTimeout(() => {
+          const targetBtn = document.querySelector(`#piggy-grid button[data-number="${chosen}"]`);
+          if (targetBtn) {
+            targetBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetBtn.classList.remove("highlight-draw");
+            void targetBtn.offsetWidth;
+            targetBtn.classList.add("highlight-draw");
+          }
+        }, 80);
+      }
+
+      // 10. Compartilhar Progresso
+      async function shareProgress() {
+        const goal = GOALS[appState.activeGoal];
+        let savedSum = 0;
+        checkedSet.forEach(n => { savedSum += n; });
+        const pct = ((savedSum / goal.total) * 100).toFixed(1).replace(".", ",");
+        const appUrl = window.location.href;
+
+        const shareText =
+          `💰 Já juntei ${brlFormatter.format(savedSum)} (${pct}%) no Desafio do Cofrinho (${goal.shortTitle}) para 2027!\n\n` +
+          `Estou usando o app gratuito da Legião Técnica Group (LTG) para controlar meus depósitos sem precisar de papel.\n\n` +
+          `Comece o seu agora: ${appUrl}`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `Desafio do Cofrinho — ${goal.shortTitle} | Legião Técnica Group`,
+              text: shareText,
+              url: appUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = shareText;
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textArea);
+          showToast("Texto de progresso copiado! Cole no WhatsApp ou Stories.", "📋");
+        } catch (copyErr) {
+          showToast("Não foi possível copiar automaticamente.", "⚠️");
+        }
+      }
+
+      // 11. Manifesto PWA & Service Worker via Blob/Data URI
+      function setupPWA() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#070D19"/><circle cx="256" cy="256" r="210" fill="none" stroke="#F59E0B" stroke-width="14"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="112" fill="#10B981">R$ 10K</text><text x="50%" y="67%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="44" fill="#FDE047">COFRINHO LTG</text></svg>`;
+        const iconDataUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+        const manifestObj = {
+          name: "Desafio do Cofrinho R$ 10 Mil — LTG",
+          short_name: "Cofrinho 10K",
+          description: "Planejamento Financeiro 2027 — Desenvolvido por Legião Técnica Group (LTG).",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#070D19",
+          theme_color: "#070D19",
+          orientation: "portrait",
+          icons: [
+            { src: iconDataUri, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: iconDataUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestLink = document.getElementById("pwa-manifest");
+        if (manifestLink) {
+          manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const nativeBox = document.getElementById("native-install-box");
+          if (nativeBox) nativeBox.classList.remove("hidden");
+        });
+
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+          const swCode = `
+            self.addEventListener('install', (e) => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          try {
+            const blob = new Blob([swCode], { type: "application/javascript" });
+            navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+          } catch (e) {}
+        }
+      }
+
+      // 12. Eventos da Interface
+      function bindEvents() {
+        document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+        // Som On/Off
+        document.getElementById("btn-toggle-sound").addEventListener("click", () => {
+          appState.soundEnabled = !appState.soundEnabled;
+          saveState();
+          updateDashboard();
+          if (appState.soundEnabled) playCoinSound(true);
+          showToast(appState.soundEnabled ? "Efeito sonoro ativado." : "Efeito sonoro silenciado.", appState.soundEnabled ? "🔊" : "🔇");
+        });
+
+        // Abas de Metas
+        document.querySelectorAll(".goal-tab").forEach(tab => {
+          tab.addEventListener("click", () => {
+            const selected = parseInt(tab.dataset.goal, 10);
+            if (!GOALS[selected] || selected === appState.activeGoal) return;
+
+            appState.activeGoal = selected;
+            checkedSet = new Set(appState.goals[selected] || []);
+            lastDrawnNumber = null;
+            document.getElementById("draw-banner").classList.add("hidden");
+
+            saveState();
+            updateDashboard();
+            renderGrid();
+          });
+        });
+
+        // Filtros
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentFilter = btn.dataset.filter;
+            updateDashboard();
+            renderGrid();
+          });
+        });
+
+        // Sorteio
+        document.getElementById("btn-random-pick").addEventListener("click", drawRandomPending);
+
+        document.getElementById("btn-confirm-draw").addEventListener("click", () => {
+          if (lastDrawnNumber !== null && !checkedSet.has(lastDrawnNumber)) {
+            toggleNumber(lastDrawnNumber);
+          }
+        });
+
+        document.getElementById("btn-dismiss-draw").addEventListener("click", () => {
+          document.getElementById("draw-banner").classList.add("hidden");
+          lastDrawnNumber = null;
+        });
+
+        // Compartilhar
+        document.getElementById("btn-share-progress").addEventListener("click", shareProgress);
+
+        // Modal de Reset com Confirmação Dupla
+        const resetModal = document.getElementById("reset-modal");
+        const doubleCheck = document.getElementById("reset-double-check");
+        const confirmResetBtn = document.getElementById("btn-confirm-reset");
+
+        doubleCheck.addEventListener("change", () => {
+          confirmResetBtn.disabled = !doubleCheck.checked;
+        });
+
+        document.getElementById("btn-open-reset").addEventListener("click", () => {
+          if (checkedSet.size === 0) {
+            showToast("Esta meta já está zerada!", "ℹ️");
+            return;
+          }
+          doubleCheck.checked = false;
+          confirmResetBtn.disabled = true;
+          resetModal.classList.remove("hidden");
+          resetModal.classList.add("flex");
+        });
+
+        document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+        });
+
+        confirmResetBtn.addEventListener("click", () => {
+          if (!doubleCheck.checked) return;
+          checkedSet.clear();
+          lastDrawnNumber = null;
+          document.getElementById("draw-banner").classList.add("hidden");
+          saveState();
+          updateDashboard();
+          renderGrid();
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+          showToast("Meta atual zerada com sucesso!", "🔄");
+        });
+
+        // Modal de Instalação PWA
+        const installModal = document.getElementById("install-modal");
+        document.getElementById("btn-open-install").addEventListener("click", () => {
+          installModal.classList.remove("hidden");
+          installModal.classList.add("flex");
+        });
+
+        const closeInstallModal = () => {
+          installModal.classList.add("hidden");
+          installModal.classList.remove("flex");
+        };
+
+        document.getElementById("btn-close-install").addEventListener("click", closeInstallModal);
+        document.getElementById("btn-ok-install").addEventListener("click", closeInstallModal);
+
+        document.getElementById("btn-trigger-native-install").addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === "accepted") {
+            showToast("Aplicativo instalado na sua tela inicial!", "📲");
+            closeInstallModal();
+          }
+          deferredInstallPrompt = null;
+        });
+
+        [resetModal, installModal].forEach(modal => {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+              modal.classList.add("hidden");
+              modal.classList.remove("flex");
+            }
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadState();
+        updateDashboard();
+        renderGrid();
+        bindEvents();
+        setupPWA();
+      });
+    })();
+  </script>
+</body>
+</html>
